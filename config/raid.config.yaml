@@ -1,0 +1,32 @@
+# Hermes Unsensoured RAID Konfigurasjon
+
+system:
+  mode: "cognitive-raid"
+  architecture: "3-agent"
+  platform: "windows-ntfs"
+
+network:
+  proxy_port: 7999
+  prime_model_url: "http://127.0.0.1:8000/v1"
+  mutant_model_url: "http://127.0.0.1:8001/v1"
+  health_check_endpoint: "http://127.0.0.1:7999/health"
+
+supervision:
+  check_interval_seconds: 15
+  health_timeout_seconds: 30
+  auto_rollback: true
+  backup_retention_days: 28  # 4 ukers rullerende arkiv
+
+roles:
+  agent_1:
+    role: "Builder / Mutant"
+    isolation: "git-worktree"
+    worktree_prefix: ".worktrees/wt-"
+  agent_2:
+    role: "Tribunal / Watcher"
+    profile: "raid-watcher"
+    min_elo_score: 90
+  agent_3:
+    role: "Supervisor / Backup"
+    execution: "external-powershell-daemon"
+    gateway_control: true

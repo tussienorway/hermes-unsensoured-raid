@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Hermes & RAID Runtime state
+*.db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.worktrees/
+verdicts/*.processed
+logs/
+*.log
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
